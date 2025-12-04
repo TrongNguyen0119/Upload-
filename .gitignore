@@ -1,0 +1,19 @@
+Thư mục Node.js (cực kỳ quan trọng để bỏ qua)
+
+node_modules/
+
+Thư mục tạo ra khi chạy npm run build
+
+dist/
+
+File cấu hình VS Code
+
+.vscode/
+
+File log npm
+
+npm-debug.log*
+
+File hệ thống macOS (Local storage file)
+
+.DS_Store

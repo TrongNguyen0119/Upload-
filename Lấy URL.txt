@@ -1,0 +1,63 @@
+Bước 1: Tạo lại Flow mới          tắt newdesign    https://make.powerautomate.com/environments/Default-905cd5ac-a071-4697-a446-c9077a81e24b/flows
+ 
+Vào trang chủ Power Automate -> My flows.
+
+Bấm + New flow -> Chọn "Instant cloud flow".
+
+Đặt tên bất kỳ (ví dụ: "Cam Upload V2").
+
+Ở phần chọn Trigger: KHÔNG CHỌN GÌ CẢ. Bấm nút Skip (Bỏ qua) ở dưới cùng cửa sổ.
+
+Bước 2: Chọn đúng Trigger (Quan trọng nhất)
+
+Màn hình trắng trơn hiện ra. Bấm vào thanh tìm kiếm giữa màn hình.
+
+Gõ: Request.
+
+Chọn Trigger có biểu tượng màu xanh lá cây: "When an HTTP request is received".
+
+Tuyệt đối không chọn cái nào khác.
+
+Bước 3: Cấu hình Trigger
+
+Bấm vào hộp Trigger vừa tạo.
+
+Trong ô Request Body JSON Schema, dán đoạn code này:
+
+JSON
+
+{
+    "type": "object",
+    "properties": {
+        "fileName": { "type": "string" },
+        "fileData": { "type": "string" },
+        "folderPath": { "type": "string" }
+    }
+}
+Bước 4: Thêm hành động Lưu file
+
+Bấm + New Step.
+
+Tìm Create file (chọn SharePoint hoặc OneDrive tùy bạn).
+
+Điền thông tin:
+
+Folder Path: Chọn thư mục lưu ảnh.
+
+File Name: Chọn trường fileName (từ bảng Dynamic content).
+
+File Content:
+
+Bấm vào ô này.
+
+Chọn tab Expression (Công thức fx).
+
+Gõ hàm: base64ToBinary(triggerBody()?['fileData'])
+
+Bấm OK.
+
+Bước 5: Lưu và lấy Link
+
+Bấm Save. (Lúc này chắc chắn sẽ lưu được vì bạn làm đúng trình tự).
+
+Mở lại hộp Trigger đầu tiên, copy dòng HTTP POST URL.
